@@ -20,13 +20,18 @@ export default function App() {
 
   const filtered = useMemo(() => {
     return videos.filter(v => {
+      if (v.durationSecs > 0 && v.durationSecs < 4 * 60) return false;
       if (search) {
         const q = search.toLowerCase();
         if (!v.title.toLowerCase().includes(q) && !v.description.toLowerCase().includes(q)) return false;
       }
-      if (duration === 'short'  && v.durationSecs >= 20 * 60) return false;
-      if (duration === 'medium' && (v.durationSecs < 20 * 60 || v.durationSecs > 45 * 60)) return false;
-      if (duration === 'long'   && v.durationSecs <= 45 * 60) return false;
+      const s = v.durationSecs;
+      if (duration === '5'  && !(s <  8 * 60)) return false;
+      if (duration === '10' && !(s >= 8 * 60  && s < 15 * 60)) return false;
+      if (duration === '20' && !(s >= 15 * 60 && s < 25 * 60)) return false;
+      if (duration === '30' && !(s >= 25 * 60 && s < 38 * 60)) return false;
+      if (duration === '45' && !(s >= 38 * 60 && s < 55 * 60)) return false;
+      if (duration === '60' && !(s >= 55 * 60)) return false;
       if (favoritesOnly && !favorites.has(v.id)) return false;
       return true;
     });

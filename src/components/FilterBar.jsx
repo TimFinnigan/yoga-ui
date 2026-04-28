@@ -1,8 +1,11 @@
 const DURATIONS = [
-  { value: 'all',    label: 'All' },
-  { value: 'short',  label: 'Short  · <20m' },
-  { value: 'medium', label: 'Medium · 20–45m' },
-  { value: 'long',   label: 'Long   · 45m+' },
+  { value: 'all',  label: 'All' },
+  { value: '5',    label: '~5 min' },
+  { value: '10',   label: '~10 min' },
+  { value: '20',   label: '~20 min' },
+  { value: '30',   label: '~30 min' },
+  { value: '45',   label: '~45 min' },
+  { value: '60',   label: '60m+' },
 ];
 
 export default function FilterBar({
