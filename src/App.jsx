@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useVideos, clearCache } from './hooks/useVideos.js';
 import { useFavorites } from './hooks/useFavorites.js';
+import { looksLikeYoga } from './utils/isYoga.js';
 import Header from './components/Header.jsx';
 import FilterBar from './components/FilterBar.jsx';
 import VideoCard from './components/VideoCard.jsx';
@@ -12,6 +13,7 @@ const API_KEY = import.meta.env.VITE_YT_API_KEY;
 export default function App() {
   const [search, setSearch] = useState('');
   const [duration, setDuration] = useState('all');
+  const [sort, setSort] = useState('popular');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState(null);
 
@@ -21,6 +23,7 @@ export default function App() {
   const filtered = useMemo(() => {
     return videos.filter(v => {
       if (v.durationSecs > 0 && v.durationSecs < 4 * 60) return false;
+      if (!looksLikeYoga(v.title)) return false;
       if (search) {
         const q = search.toLowerCase();
         if (!v.title.toLowerCase().includes(q) && !v.description.toLowerCase().includes(q)) return false;
@@ -34,8 +37,13 @@ export default function App() {
       if (duration === '60' && !(s >= 55 * 60)) return false;
       if (favoritesOnly && !favorites.has(v.id)) return false;
       return true;
+    }).sort((a, b) => {
+      if (sort === 'popular')  return b.viewCount - a.viewCount;
+      if (sort === 'shortest') return a.durationSecs - b.durationSecs;
+      if (sort === 'longest')  return b.durationSecs - a.durationSecs;
+      return new Date(b.publishedAt) - new Date(a.publishedAt); // newest
     });
-  }, [videos, search, duration, favoritesOnly, favorites]);
+  }, [videos, search, duration, sort, favoritesOnly, favorites]);
 
   function handleRefresh() {
     clearCache();
@@ -69,6 +77,7 @@ export default function App() {
           search={search} onSearchChange={setSearch}
           duration={duration} onDurationChange={setDuration}
           favoritesOnly={favoritesOnly} onFavoritesToggle={() => setFavoritesOnly(v => !v)}
+          sort={sort} onSortChange={setSort}
           count={filtered.length} total={videos.length}
         />
 

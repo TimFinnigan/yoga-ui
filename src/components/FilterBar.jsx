@@ -8,9 +8,17 @@ const DURATIONS = [
   { value: '60',   label: '60m+' },
 ];
 
+const SORTS = [
+  { value: 'newest',   label: 'Newest' },
+  { value: 'popular',  label: 'Most viewed' },
+  { value: 'shortest', label: 'Shortest' },
+  { value: 'longest',  label: 'Longest' },
+];
+
 export default function FilterBar({
   search, onSearchChange,
   duration, onDurationChange,
+  sort, onSortChange,
   favoritesOnly, onFavoritesToggle,
   count, total,
 }) {
@@ -58,6 +66,17 @@ export default function FilterBar({
             </button>
           ))}
         </div>
+
+        {/* Sort */}
+        <select
+          value={sort}
+          onChange={e => onSortChange(e.target.value)}
+          className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-cream-300 text-stone-500 hover:border-sage-300 focus:outline-none focus:ring-2 focus:ring-sage-300 transition-colors cursor-pointer"
+        >
+          {SORTS.map(s => (
+            <option key={s.value} value={s.value}>{s.label}</option>
+          ))}
+        </select>
 
         {/* Spacer */}
         <div className="flex-1" />
